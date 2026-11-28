@@ -1,0 +1,35 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{newtxtext}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+
+\renewcommand{\contentsname}{Table of Contents}
+\renewcommand{\refname}{Literature}
+\setcounter{tocdepth}{2}
+
+\begin{document}
+
+\hypersetup{pageanchor=false}
+\input{cover}
+
+\pagenumbering{roman}
+\hypersetup{pageanchor=true}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+
+\input{sections/introduction}
+\input{sections/current-state}
+\input{sections/evaluation}
+\input{sections/work-schedule}
+
+% Cite every source in the text and cite borrowed images in their captions.
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{\refname}
+\bibliographystyle{unsrt}
+\bibliography{references}
+
+\end{document}

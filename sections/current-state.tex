@@ -1,19 +1,25 @@
-\section{Description of the current state of the issue}
-% Analyze the areas selected in the project specification. Rename, add, or
-% remove subsections to match the planned content in that specification.
+\section{Opis súčasného stavu problematiky}
 
-\subsection{[First area from the specification]}
-[Analyze the first area here. Replace this sample citation
-\cite{example-source} with a citation to a source you use.]
+Smerovacie protokoly možno rozdeliť podľa toho, aké informácie používajú pri výbere cesty. Topologické protokoly pracujú s~informáciami o~spojeniach medzi uzlami; podľa spôsobu získavania trás sa delia na proaktívne, reaktívne a~hybridné. Geografické protokoly používajú pri preposielaní polohu uzlov a~cieľa~\cite{ajaz2021,ghori2018}.
 
-\subsection{[Second area from the specification]}
-[Analyze the second area here.]
+\subsection{Porovnanie AODV, DSR a~GPSR v~mestskom prostredí}
 
-% Example for an image taken from the literature. Add the image to the
-% project folder, uncomment the figure, and replace the sample citation.
-% \begin{figure}[htbp]
-%   \centering
-%   \includegraphics[width=0.8\linewidth]{your-image}
-%   \caption{Figure description. Source: \cite{example-source}.}
-%   \label{fig:example}
-% \end{figure}
+AODV aj DSR vyhľadávajú trasu na požiadanie. V~AODV zdroj rozšíri požiadavku na trasu (RREQ). Po návrate odpovede (RREP) si uzly na trase uložia informácie potrebné na preposielanie do svojich smerovacích tabuliek. Správa RERR oznamuje nedostupnosť trasy po prerušení spojenia. DSR oproti tomu prenáša celú trasu v~hlavičke paketu. Pri dlhšej trase preto rastie veľkosť hlavičky. Oba protokoly musia po výpadku spojenia nájsť náhradnú trasu, ak ju ešte nemajú k~dispozícii~\cite{ajaz2021,ghori2018}.
+
+GPSR si neudržiava celú trasu. V~bežnom režime vyberá z~dostupných susedov toho, ktorý je najbližšie k~cieľu a~zároveň je k~nemu bližšie ako aktuálny uzol. Ak taký sused neexistuje, prejde na obvodové smerovanie (\emph{perimeter forwarding}). Pri porovnaní s~AODV a~DSR treba zohľadniť odlišný zdroj réžie: reaktívne protokoly vyhľadávajú a~obnovujú trasy, kým GPSR potrebuje aktuálne údaje o~polohe susedov aj cieľa~\cite{ajaz2021,ghori2018}.
+
+\subsection{Vplyv hustoty premávky na smerovanie}
+
+Pri riedkej premávke nemusí existovať súvislá cesta medzi zdrojom a~cieľom. Ak správa nemusí byť doručená okamžite, vozidlo ju môže uložiť a~preposlať až po nadviazaní spojenia s~vhodným susedom (\emph{store-carry-forward}). Vyššia hustota premávky zvyčajne ponúka viac kandidátov na preposlanie, ale pri väčšom počte súbežných prenosov rastie aj riziko zahltenia bezdrôtového média. Vyšší počet susedov preto ešte nezaručuje vyššiu úspešnosť doručenia~\cite{ajaz2021,ghori2018}.
+
+\subsection{Inteligentný výber ďalšieho uzla}
+
+Vozidlo, ktoré je teraz najbližšie k~cieľu, môže na najbližšej križovatke odbočiť opačným smerom. Navrhovaná stratégia preto hodnotí nielen pokrok smerom k~cieľu, ale aj smer pohybu suseda a~odhad toho, ako dlho zostane v~komunikačnom dosahu. Na porovnanie so základným geografickým výberom možno použiť vážený súčet týchto troch kritérií po ich prepočítaní na rovnakú stupnicu. Návrh neurčuje optimálne váhy; tie by bolo potrebné overiť v~samostatných pokusoch.
+
+\subsection{Návrh simulácie preposielania správ v~SUMO}
+
+Navrhovaný scenár používa mestskú cestnú sieť s~križovatkami, jedno zdrojové vozidlo a~cieľovú oblasť. Zdroj odošle správu o~dopravnej udalosti. Dosiahnutie cieľovej oblasti aspoň jedným vozidlom nesúcim správu pred vypršaním jej platnosti sa považuje za doručenie. Scenár sa zopakuje pri nízkej, strednej a~vysokej hustote premávky s~rovnakými podmienkami pre každú porovnávanú stratégiu.
+
+SUMO poskytne polohu a~pohyb vozidiel. Preposielanie správ vyhodnotí samostatný model, v~ktorom môžu komunikovať vozidlá vzdialené najviac napríklad 200~m. Základom porovnania bude náhodný výber suseda a~výber suseda, ktorý správu posunie čo najbližšie k~cieľovej oblasti. Porovnanie možno rozšíriť o~výber podľa skóre a~o~dočasné uloženie správy, keď vhodný sused nie je dostupný.
+
+Hodnotí sa podiel doručených správ, čas doručenia, počet preposlaní a~počet prípadov bez vhodného suseda. Zjednodušený dosah nepostihuje rušenie ani kolízie. Scenár preto slúži na porovnanie stratégií výberu suseda, nie na meranie výkonnosti úplných implementácií AODV, DSR a~GPSR.

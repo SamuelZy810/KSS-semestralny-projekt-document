@@ -1,12 +1,17 @@
+% --- Autor: Samuel Zaprazny ---
 \documentclass[12pt,letterpaper]{article}
 \usepackage[T1]{fontenc}
+\usepackage[slovak]{babel}
 \usepackage[margin=2.5cm]{geometry}
 \usepackage{newtxtext}
 \usepackage{graphicx}
-\usepackage[hidelinks]{hyperref}
+\usepackage[hidelinks,pdflang={sk-SK}]{hyperref}
+\urlstyle{same}
 
-\renewcommand{\contentsname}{Table of Contents}
-\renewcommand{\refname}{Literature}
+\addto\captionsslovak{%
+  \renewcommand{\contentsname}{Obsah}%
+  \renewcommand{\refname}{Literatúra}%
+}
 \setcounter{tocdepth}{2}
 
 \begin{document}
@@ -23,9 +28,9 @@
 \input{sections/introduction}
 \input{sections/current-state}
 \input{sections/evaluation}
+\clearpage
 \input{sections/work-schedule}
 
-% Cite every source in the text and cite borrowed images in their captions.
 \clearpage
 \phantomsection
 \addcontentsline{toc}{section}{\refname}

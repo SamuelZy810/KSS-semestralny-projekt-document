@@ -1,25 +1,43 @@
 \section{Opis súčasného stavu problematiky}
 
-Smerovacie protokoly možno rozdeliť podľa toho, aké informácie používajú pri výbere cesty. Topologické protokoly pracujú s~informáciami o~spojeniach medzi uzlami; podľa spôsobu získavania trás sa delia na proaktívne, reaktívne a~hybridné. Geografické protokoly používajú pri preposielaní polohu uzlov a~cieľa~\cite{ajaz2021,ghori2018}.
+Smerovacie protokoly možno rozdeliť podľa toho, aké informácie používajú pri výbere cesty. Topologické protokoly pracujú s~informáciami o~spojeniach medzi uzlami a podľa spôsobu získavania trás sa delia na proaktívne, reaktívne a hybridné. Geografické protokoly používajú pri preposielaní polohu uzlov a cieľa~\cite{ajaz2021,ghori2018}.
 
-\subsection{Porovnanie AODV, DSR a~GPSR v~mestskom prostredí}
+\subsection{Porovnanie smerovacích protokolov v mestskom prostredí}
 
-AODV aj DSR vyhľadávajú trasu na požiadanie. V~AODV zdroj rozšíri požiadavku na trasu (RREQ). Po návrate odpovede (RREP) si uzly na trase uložia informácie potrebné na preposielanie do svojich smerovacích tabuliek. Správa RERR oznamuje nedostupnosť trasy po prerušení spojenia. DSR oproti tomu prenáša celú trasu v~hlavičke paketu. Pri dlhšej trase preto rastie veľkosť hlavičky. Oba protokoly musia po výpadku spojenia nájsť náhradnú trasu, ak ju ešte nemajú k~dispozícii~\cite{ajaz2021,ghori2018}.
+V tejto sekcii budeme analyzovať a porovnávať smerovacie protokoly:
 
-GPSR si neudržiava celú trasu. V~bežnom režime vyberá z~dostupných susedov toho, ktorý je najbližšie k~cieľu a~zároveň je k~nemu bližšie ako aktuálny uzol. Ak taký sused neexistuje, prejde na obvodové smerovanie (\emph{perimeter forwarding}). Pri porovnaní s~AODV a~DSR treba zohľadniť odlišný zdroj réžie: reaktívne protokoly vyhľadávajú a~obnovujú trasy, kým GPSR potrebuje aktuálne údaje o~polohe susedov aj cieľa~\cite{ajaz2021,ghori2018}.
+\begin{enumerate}
+
+  \item Reaktívny smerovací protokol, ktorý vyhľadáva trasu až v okamihu, keď má uzol dáta na odoslanie (angl. Ad hoc On-demand Distance Vector, \textbf{AODV}),
+
+  \item reaktívny protokol založený na zdrojovom smerovaní, odosielateľ vloží do hlavičky každého paketu úplný zoznam uzlov na ceste k cieľu (angl. Dynamic Source Routing, \textbf{DSR}),
+
+  \item polohový (geografický) smerovací protokol, ktorý nepoužíva smerovacie tabuľky ani vyhľadávanie trás, ale používa geograficku pologu (angl. Greedy Perimeter Stateless Routing, \textbf{GPSR}).
+
+\end{enumerate}
+
+AODV aj DSR vyhľadávajú trasu na požiadanie. V AODV zdroj rozšíri požiadavku na trasu (RREQ). Po návrate odpovede (RREP) si uzly na trase uložia informácie potrebné na preposielanie do svojich smerovacích tabuliek. Správa (RERR) oznamuje nedostupnosť trasy po prerušení spojenia. DSR oproti tomu prenáša celú trasu v hlavičke paketu. Pri dlhšej trase preto rastie veľkosť hlavičky. Oba protokoly musia po výpadku spojenia nájsť náhradnú trasu, ak ju ešte nemajú k dispozícii~\cite{ajaz2021,ghori2018}.
+
+GPSR si neudržiava celú trasu. V bežnom režime vyberá z dostupných susedov toho, ktorý je najbližšie k cieľu a zároveň je k nemu bližšie ako aktuálny uzol. Ak taký sused neexistuje, prejde na obvodové smerovanie, \textit{perimeter forwarding}. Pri porovnaní s AODV a DSR treba zohľadniť odlišný zdroj réžie: reaktívne protokoly vyhľadávajú a obnovujú trasy, kým GPSR potrebuje aktuálne údaje o polohe susedov aj cieľa~\cite{ajaz2021,ghori2018}. Uzly poznajú svoju polohu (GPS) a polohy susedov získavajú z periodicky vysielaných správ (beacons). Polohu ci polohu cieľa poskytuje lokalizačná služba.
+
+Mestské prostredie môže byť rôznorodé a treba počítať s variabilnou hustotou. Podmienky často môžu byť ideálne ale môžu nastať aj situácie kedy je hustota premávky príliš nízka alebo hustota budóv so železo-betónovým jadrom priveľka a môže brániť voľnému šireniu signálu alebo nastane iná príčina kedy sú vozidla mimo dosah rádiového signálu. Naopak môže nastať situácia kedy je hustota priveľká a môže dojisť k zahlteniue siete. V následujúcej sekcii analyzujeme ako vplýva hustota premávky na na smerovanie v sietiach VANET.
 
 \subsection{Vplyv hustoty premávky na smerovanie}
 
-Pri riedkej premávke nemusí existovať súvislá cesta medzi zdrojom a~cieľom. Ak správa nemusí byť doručená okamžite, vozidlo ju môže uložiť a~preposlať až po nadviazaní spojenia s~vhodným susedom (\emph{store-carry-forward}). Vyššia hustota premávky zvyčajne ponúka viac kandidátov na preposlanie, ale pri väčšom počte súbežných prenosov rastie aj riziko zahltenia bezdrôtového média. Vyšší počet susedov preto ešte nezaručuje vyššiu úspešnosť doručenia~\cite{ajaz2021,ghori2018}.
+Pri riedkej premávke nemusí existovať súvislá cesta medzi zdrojom a cieľom. Ak správa nemusí byť doručená okamžite, vozidlo ju môže uložiť a preposlať až po nadviazaní spojenia s vhodným susedom, \textit{store carry forward}. Vyššia hustota premávky zvyčajne ponúka viac kandidátov na preposlanie, ale pri väčšom počte súbežných prenosov rastie aj riziko zahltenia bezdrôtového média. Vyšší počet susedov preto ešte nezaručuje vyššiu úspešnosť doručenia~\cite{ajaz2021,ghori2018}.
 
 \subsection{Inteligentný výber ďalšieho uzla}
 
-Vozidlo, ktoré je teraz najbližšie k~cieľu, môže na najbližšej križovatke odbočiť opačným smerom. Navrhovaná stratégia preto hodnotí nielen pokrok smerom k~cieľu, ale aj smer pohybu suseda a~odhad toho, ako dlho zostane v~komunikačnom dosahu. Na porovnanie so základným geografickým výberom možno použiť vážený súčet týchto troch kritérií po ich prepočítaní na rovnakú stupnicu. Návrh neurčuje optimálne váhy; tie by bolo potrebné overiť v~samostatných pokusoch.
+Vozidlo, ktoré je teraz najbližšie k cieľu, môže na najbližšej križovatke odbočiť opačným smerom. Navrhovaná stratégia preto hodnotí nielen vzialenosť a smer k cieľu, ale aj smer pohybu suseda a odhad toho, ako dlho zostane v dosahu cieľa. Na porovnanie so základným geografickým výberom možno použiť vážený súčet týchto troch kritérií po ich prepočítaní na rovnakú stupnicu. Návrh však neurčuje optimálne váhy. Tieto váhy by bolo potrebné overiť v samostatných pokusoch a simuláciach s rôznmymi variáciami, hustotami vozidiel a v rôznych prostrediach. Samozrejmosťou je návrh scenárov vo forme, že každý scenár simulácie je deterministický a 100\% zopakovateľný.
 
 \subsection{Návrh simulácie smerovania v~ns-3}
 
-Na priame porovnanie skutočných implementácií AODV a~DSR stačí sieťový simulátor ns-3 bez prepojenia s~dopravným simulátorom~\cite{ns3-49}. Scenár používa 20 a~60 vozidiel na štyroch rovnobežných cestách vzdialených 75~m. Zdroj a~cieľ zostávajú na opačných koncoch 400~m úseku; ostatné vozidlá sa pohybujú pozdĺž ciest konštantnou rýchlosťou 3~m/s. Počet uzlov predstavuje dve úrovne hustoty, nie reálny dopravný prúd na križovatkách.
+Na priame porovnanie skutočných implementácií AODV a DSR stačí sieťový simulátor ns-3~\cite{ns3-49} bez prepojenia s dopravným simulátorom. Scenár používa 20 a 60 vozidiel na štyroch rovnobežných cestách vzdialených 75 m. Zdroj a cieľ zostávajú na opačných koncoch 400~m úseku. Ostatné vozidlá sa pohybujú pozdĺž ciest konštantnou rýchlosťou 3 m/s. Počet uzlov predstavuje dve úrovne hustoty, nie reálny dopravný prúd na križovatkách.
 
-Všetky vozidlá používajú bezdrôtové rozhranie IEEE~802.11 v~režime ad hoc a~rovnaký model šírenia signálu. Zdroj odošle 20 UDP paketov s~veľkosťou 128~bajtov v~sekundových odstupoch od 10.~sekundy. Simulácia trvá 35~sekúnd. Pri každom protokole sa opakujú rovnaké polohy, pohyb, záťaž, nastavenia rádia a~hodnota inicializačného semena náhodných generátorov. AODV a~DSR sú nainštalované pomocou pomocných tried ns-3; nejde o~vlastný model preposielania.
+Všetky vozidlá používajú bezdrôtové rozhranie IEEE 802.11 v režime \textbf{ad hoc} a rovnaký model šírenia signálu. Zdroj odošle 20 UDP paketov s veľkosťou 128 bajtov s frekvencou 1 Hz (1 krát za sekundu) od 10. sekundy od začiatku simulácie. Simulácia trvá 35 sekúnd. Čo predstavuje približne 71.4\% času aktívneho odosielania správ, sieťových paketov. Pri každom protokole sa opakujú rovnaké polohy, pohyb, záťaž, nastavenia rádia a hodnota počiatočného nastavenia náhodných generátorov (angl. seed). AODV a DSR sú nainštalované pomocou pomocných tried dostupných v aplikačnom programovom rozhraní simulátora ns-3.
 
-Zaznamená sa počet odoslaných a~prijatých paketov, podiel doručených paketov a~priemerné oneskorenie doručených paketov. Pri nulovom počte doručených paketov sa oneskorenie neuvádza. Ide o~zjednodušený model vozidiel na rovných cestách; neobsahuje križovatky, realistickú premávku ani kalibráciu rušenia podľa meraní. GPSR zostáva predmetom teoretického porovnania a~v~simulácii sa nespúšťa. Z~tohto scenára preto nemožno vyvodzovať porovnanie výkonnosti všetkých troch protokolov v~reálnom meste.
+Analyzovali sme návrh simulácie a simulovať budeme smerovacie protokoly AODV a DSR. V nasledujúcej sekcii navrhujeme metriku, na základe ktorej vytvoríme ich porovnanie v uchopiteľnej forme z výstupov simulátora.
+
+\subsubsection*{Metrika vyhodnotenia}
+
+Zaznamená sa počet odoslaných a prijatých paketov, podiel doručených paketov a priemerné oneskorenie doručených paketov. Ide o zjednodušený model vozidiel na rovných cestách; neobsahuje križovatky, realistickú premávku ani kalibráciu rušenia podľa meraní. GPSR zostáva predmetom teoretického porovnania a v simulácii sa nespúšťa. Z tohto scenára preto nemožno vyvodzovať porovnanie výkonnosti všetkých troch protokolov v simulovanom meste.

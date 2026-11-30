@@ -52,3 +52,21 @@
 *~
 .DS_Store
 .hermes/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Node (no JS dependencies; stray lockfiles from npm runs)
+node_modules/
+package-lock.json
+
+# ns-3 simulation outputs
+*.pcap
+*.tr
+*.flowmon
+simulations/results/
+simulations/output/

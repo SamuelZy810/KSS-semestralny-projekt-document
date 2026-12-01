@@ -1,22 +1,22 @@
-\section{Teoretické poznatky sietí VANET}
+\section{Teoretické poznatky o~sieťach VANET}
 
-V tejto sekcii stručne analyzujeme vozidlové ad-hoc siete (angl. Vehicular Ad Hoc Networks, VANET) a~ich špecifiká. Zameriavame sa na ich architektúru, komunikáciu a~požiadavky na smerovacie protokoly. Siete VANET sú pridruženou kategóriou mobilných ad-hoc sietí (angl. Mobile Ad Hoc Networks, MANET) a~vyznačujú sa vysokou mobilitou uzlov, dynamickou topológiou a~špecifickými požiadavkami na smerovanie. Tieto siete analyzujeme v následujúcich sekciách.
+V~tejto sekcii stručne analyzujeme vozidlové ad hoc siete (angl. \textit{Vehicular Ad Hoc Networks}, VANET) a~ich špecifiká. Zameriavame sa na ich architektúru, komunikáciu a~požiadavky na smerovacie protokoly. Siete VANET sú pridruženou kategóriou mobilných ad hoc sietí (angl. \textit{Mobile Ad Hoc Networks}, MANET) a~vyznačujú sa vysokou mobilitou uzlov, dynamickou topológiou a~špecifickými požiadavkami na smerovanie. Tieto siete analyzujeme v~nasledujúcich sekciách.
 
 
 \subsection{Charakteristika sietí VANET}
 
-Siete VANET poskytujú komunikačný a technický základ pre inteligentné dopravné systémy (angl. Intelligent Transportation Systems, ITS). Vozidlá v~týchto sieťach môžu komunikovať medzi sebou (V2V) a~s~cestnou infraštruktúrou (V2I). V~prípade V2V komunikácie sa vozidlá môžu navzájom informovať o~dopravnej situácii, nehodách alebo iných udalostiach na ceste. V~prípade V2I komunikácie môžu vozidlá prijímať informácie od cestnej infraštruktúry, napríklad o~dopravných značkách, semaforoch alebo dopravných obmedzeniach \cite{kumar2011comparative, alsultan2014survey, hartenstein2008tutorial}.
+Siete VANET poskytujú komunikačný a~technický základ pre inteligentné dopravné systémy (angl. \textit{Intelligent Transportation Systems}, ITS). Vozidlá v~týchto sieťach môžu komunikovať medzi sebou (V2V) a~s~cestnou infraštruktúrou (V2I). V~prípade V2V komunikácie sa vozidlá môžu navzájom informovať o~dopravnej situácii, nehodách alebo iných udalostiach na ceste. V~prípade V2I komunikácie môžu vozidlá prijímať informácie od cestnej infraštruktúry, napríklad o~dopravných značkách, semaforoch alebo dopravných obmedzeniach~\cite{kumar2011comparative, alsultan2014survey, hartenstein2008tutorial}.
 
-Komunikáciu v týchto sietiach podporuje aj IEEE súbor štandardov Wireless Access in Vehicular Environments (WAWE). Do súboru tćhto štandardov patrí napríklad IEEE 802.11p, ktorý definuje fyzickú vrstvu a~vrstvu prístupu k~médiu (angl. Medium Access Control, MAC) pre vozidlové siete. Tento štandard umožňuje rýchlu a~spoľahlivú komunikáciu medzi vozidlami a~cestnou infraštruktúrou v~reálnom čase \cite{ieee2019_wave_architecture}.
+Komunikáciu v~týchto sietiach podporuje aj súbor štandardov IEEE Wireless Access in Vehicular Environments (WAVE). Do súboru týchto štandardov patrí napríklad IEEE 802.11p, ktorý definuje fyzickú vrstvu a~vrstvu prístupu k~médiu (angl. \textit{Medium Access Control}, MAC) pre vozidlové siete. Tento štandard umožňuje rýchlu a~spoľahlivú komunikáciu medzi vozidlami a~cestnou infraštruktúrou v~reálnom čase~\cite{ieee2019_wave_architecture}.
 
-Skokom sa nazýva obojsmerná komunikácia medzi dvoma uzlami siete. Dosah jedného skoku je zhruba 500 m, preto sa na väčšie vzdialenosti využíva viacskoková (multi-hop) komunikácia\cite{stibor2007distance}.
+Skokom sa nazýva obojsmerná komunikácia medzi dvoma uzlami siete. Dosah jedného skoku je zhruba 500~m, preto sa na väčšie vzdialenosti využíva viacskoková (angl. \textit{multi-hop}) komunikácia~\cite{stibor2007distance}.
 
-Medzi typické aplikácie patrí šírenie varovaní o nehodách a dopravných informácií, kooperatívne riadenie vozidiel a pripojenie k internetu. Ide napríklad o zdieľanie informácií o nehodách a prekážkach, ako aj o internetové služby a zábavu. Takéto aplikácie kladú na sieť vysoké nároky, najmä na nízke oneskorenie a spoľahlivosť doručenia.
+Medzi typické aplikácie patrí šírenie varovaní o~nehodách a~dopravných informácií, kooperatívne riadenie vozidiel a~pripojenie k~internetu. Ide napríklad o~zdieľanie informácií o~nehodách a~prekážkach, ako aj o~internetové služby a~zábavu. Takéto aplikácie kladú na sieť vysoké nároky, najmä na nízke oneskorenie a~spoľahlivosť doručenia.
 
-Jednou z vlastností sietí VANET je aj vysoká mobilita uzlov a dynamická topológia. Táto vlastnosť je v sietiach VANTE žiadaná no zároveň predstavuje aj ťažkú výzvu pre smerovacie protokoly. Vozidlá sa môžu pohybovať vysokou rýchlosťou alebo meniť svoju polohu, čo vedie k častým zmenám topológie siete. Smerovacie protokoly by mali byť schopné rýchlo reagovať na tieto zmeny topológie a zabezpečiť spoľahlivú komunikáciu medzi vozidlami alebo prvkami cestnej infraštruktúry \cite{kumar2011qualitative}.
+Medzi vlastnosti sietí VANET patria vysoká mobilita uzlov a~dynamická topológia. Tieto vlastnosti sú v~sietiach VANET žiadané, no zároveň predstavujú aj ťažkú výzvu pre smerovacie protokoly. Vozidlá sa môžu pohybovať vysokou rýchlosťou alebo meniť svoju polohu, čo vedie k~častým zmenám topológie siete. Smerovacie protokoly by mali byť schopné rýchlo reagovať na tieto zmeny topológie a~zabezpečiť spoľahlivú komunikáciu medzi vozidlami alebo prvkami cestnej infraštruktúry~\cite{kumar2011qualitative}.
 
 
-\subsection{Architektúra a komunikácia}
+\subsection{Architektúra a~komunikácia}
 
 
 

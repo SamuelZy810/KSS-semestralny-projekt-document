@@ -43,15 +43,21 @@ Seed sa opakoval pre všetky merania, pre zaručenie rovnakého priebehu simulá
   {\footnotesize \textsuperscript{*}Priemer oneskorenia vážený počtom prijatých paketov v~jednotlivých meraniach.}
 \end{table}
 
-\subsection{Vyhodnotenie metriky}
+\subsection{Vyhodnotenie výsledkov}
 
-Porovnávané protokoly AODV a DSR budeme vyhodnocovať podľa spoľahlivosti, spoľahlivosť vieme vyhodnotiť podľa navrhnutých metrík ako podiel unikátnych doručených paketov z celkového počtu odoslaných paketov a podľa výkonnosti, ktorú vieme vyhodnotiť ako priemerný čas od odoslania po prijatie paketu v milisekundách. Metriky sú popisované v predchádzajúcej sekcii \ref{sec:metrics-evaluation}.
+Spoľahlivosť doručenia hodnotíme podľa podielu doručených paketov (PDR), teda podľa podielu unikátnych doručených paketov zo všetkých odoslaných. Časovú výkonnosť hodnotíme podľa priemerného času od odoslania po prijatie paketu. Merania bez doručenia vstupujú do vyhodnotenia PDR s~hodnotou 0~\%, ale oneskorenie pri nich nemožno určiť (pozri podsekciu~\ref{sec:metrics-evaluation}).
 
-V simulácií bol protokol DSR na tom nahjhoršie nakoľko pri počte 20 vozidiel nedoručil žiadne pakety a pri počte 60 áut už pakety doručované boli no pir porovnaní s protokolom AODV tieto oneskorenia boli výraznejšie. Výysledky meraní sú opisované v predošlej sekcii. Podľa navrhnutého scenára simulácie vieme považovať protokol AODV považovať za spoľahlivejší a výkonnejsší.
+Pri 20 vozidlách dosiahol AODV priemerný PDR 43,00~\% a~doručil aspoň jeden paket v~každom z~20 meraní. Priemerné oneskorenie bolo 302,74~ms. DSR v~tejto konfigurácii nedoručil ani jeden paket, preto oneskorenia oboch protokolov nemožno porovnať.
+
+Jedným z~možných vysvetlení nulového doručenia pri DSR je, že v~redšej sieti mal protokol menej možností nájsť a~udržať použiteľnú trasu. Pri prvom odoslaní v~čase 10~s vyžadovala každá trasa medzi zdrojom a~cieľom pri 20 vozidlách aspoň jeden skok s~dĺžkou najmenej 150~m. Pri 60 vozidlách sa dala zostaviť trasa, ktorej najdlhší skok meral približne 41~m. Tieto vzdialenosti vyplývajú z~polôh uzlov a~nevyjadrujú skutočný rádiový dosah. Ak DSR nemá uloženú použiteľnú trasu, vyšle žiadosť o~trasu (RREQ) a~čaká na odpoveď (RREP)~\cite{rfc4728}. Keďže AODV pri 20 vozidlách doručoval pakety v~každom meraní, výsledok DSR nemožno vysvetliť trvalou nedostupnosťou spojenia medzi zdrojom a~cieľom. Súhrnné merania však neukazujú, či zlyhalo vyhľadanie trasy, alebo sa pakety stratili až počas prenosu. Na ich rozlíšenie by bol potrebný záznam smerovacích správ a~zahodených dátových paketov.
+
+Pri 60 vozidlách mal AODV vyšší priemerný PDR než DSR (66,00~\% oproti 57,25~\%). DSR síce dosiahol vyšší medián PDR (85,00~\% oproti 70,00~\%), jeho výsledky však medzi meraniami viac kolísali a~bez doručenia skončili štyri merania oproti jednému pri AODV. V~meraniach s~doručením mal DSR nižšie priemerné oneskorenie (109,70~ms oproti 148,86~ms pri AODV). Rovnaké poradie vyšlo aj pri vážení priemeru počtom doručených paketov.
+
+V~skúmanom scenári bol teda AODV spoľahlivejší pri oboch počtoch vozidiel. Výhodou DSR bolo nižšie oneskorenie doručených paketov pri 60 vozidlách, nie vyššia spoľahlivosť doručenia.
 
 
 \section{Záver}
 
 Teoretické porovnanie predstavilo všeobecné vlastnosti protokolov a~ukázalo, v~čom sa líšia pri zmene topológie. AODV a~DSR najprv potrebujú nájsť trasu k~cieľu a~po jej prerušení ju nahradiť. GPSR rozhoduje pri každom preposlaní a~nepotrebuje celú trasu vopred. Jeho rozhodnutie však závisí od aktuálnosti polohových údajov a~dostupnosti susedov a iných okolitých faktorov. Z~týchto vlastností nemožno bez merania určiť, ktorý protokol má v~mestskom prostredí najnižšie oneskorenie alebo najvyššiu úspešnosť doručenia a teda celkovú spolahlivosť a výkonnosť protokolu.
 
-Podľa hodnotiacim metrík a navrhnutých experimentálnych simulácii vieme povedať že z hľadiska spolahlivosti a aj z hľadicka výkonnsoti je lepším protokolom protokol AODV ako protokol DSR. Ide však len o jednoduchú simláciu a úplne vyhodnotenie nie je jednoznačne z tohto experimentu preukázateľné.
+V~simulácii dosiahol AODV vyšší priemerný podiel doručených paketov pri oboch počtoch vozidiel, kým pri 60 vozidlách mal DSR nižšie priemerné oneskorenie doručených paketov. Poradie protokolov teda závisí od zvolenej metriky. Výsledky sa vzťahujú na skúmaný scenár a~nestačia na určenie všeobecne vhodnejšieho protokolu pre mestské prostredie.

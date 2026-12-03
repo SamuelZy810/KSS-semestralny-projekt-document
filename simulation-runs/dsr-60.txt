@@ -1,0 +1,59 @@
+[in]: ./ns3 run "vanet-routing --protocol=DSR --nodes=60 --seed=1"
+[ou]: DSR,60,1,20,19,0.950000,83.421053
+
+[in]: ./ns3 run "vanet-routing --protocol=DSR --nodes=60 --seed=2"
+[ou]: DSR,60,2,20,19,0.950000,73.368421
+
+[in]: ./ns3 run "vanet-routing --protocol=DSR --nodes=60 --seed=3"
+[ou]: DSR,60,3,20,19,0.950000,67.000000
+
+[in]: ./ns3 run "vanet-routing --protocol=DSR --nodes=60 --seed=4"
+[ou]: DSR,60,4,20,0,0.000000,NA
+
+[in]: ./ns3 run "vanet-routing --protocol=DSR --nodes=60 --seed=5"
+[ou]: DSR,60,5,20,0,0.000000,NA
+
+[in]: ./ns3 run "vanet-routing --protocol=DSR --nodes=60 --seed=6"
+[ou]: DSR,60,6,20,16,0.800000,74.812500
+
+[in]: ./ns3 run "vanet-routing --protocol=DSR --nodes=60 --seed=7"
+[ou]: DSR,60,7,20,4,0.200000,308.250000
+
+[in]: ./ns3 run "vanet-routing --protocol=DSR --nodes=60 --seed=8"
+[ou]: DSR,60,8,20,0,0.000000,NA
+
+[in]: ./ns3 run "vanet-routing --protocol=DSR --nodes=60 --seed=9"
+[ou]: DSR,60,9,20,4,0.200000,298.750000
+
+[in]: ./ns3 run "vanet-routing --protocol=DSR --nodes=60 --seed=10"
+[ou]: DSR,60,10,20,18,0.900000,66.555556
+
+[in]: ./ns3 run "vanet-routing --protocol=DSR --nodes=60 --seed=45689"
+[ou]: DSR,60,45689,20,4,0.200000,308.750000
+
+[in]: ./ns3 run "vanet-routing --protocol=DSR --nodes=60 --seed=99991"
+[ou]: DSR,60,99991,20,0,0.000000,NA
+
+[in]: ./ns3 run "vanet-routing --protocol=DSR --nodes=60 --seed=271828"
+[ou]: DSR,60,271828,20,19,0.950000,21.315789
+
+[in]: ./ns3 run "vanet-routing --protocol=DSR --nodes=60 --seed=314159"
+[ou]: DSR,60,314159,20,19,0.950000,79.947368
+
+[in]: ./ns3 run "vanet-routing --protocol=DSR --nodes=60 --seed=524287"
+[ou]: DSR,60,524287,20,18,0.900000,22.944444
+
+[in]: ./ns3 run "vanet-routing --protocol=DSR --nodes=60 --seed=1234567"
+[ou]: DSR,60,1234567,20,8,0.400000,138.250000
+
+[in]: ./ns3 run "vanet-routing --protocol=DSR --nodes=60 --seed=8675309"
+[ou]: DSR,60,8675309,20,18,0.900000,63.888889
+
+[in]: ./ns3 run "vanet-routing --protocol=DSR --nodes=60 --seed=123456789"
+[ou]: DSR,60,123456789,20,18,0.900000,25.611111
+
+[in]: ./ns3 run "vanet-routing --protocol=DSR --nodes=60 --seed=2147483647"
+[ou]: DSR,60,2147483647,20,18,0.900000,105.888889
+
+[in]: ./ns3 run "vanet-routing --protocol=DSR --nodes=60 --seed=3735928559"
+[ou]: DSR,60,3735928559,20,8,0.400000,16.375000

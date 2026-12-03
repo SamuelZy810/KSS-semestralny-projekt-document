@@ -1,0 +1,59 @@
+[in]: ./ns3 run "vanet-routing --protocol=AODV --nodes=60 --seed=1"
+[ou]: AODV,60,1,20,0,0.000000,NA
+
+[in]: ./ns3 run "vanet-routing --protocol=AODV --nodes=60 --seed=2"
+[ou]: AODV,60,2,20,16,0.800000,436.187500
+
+[in]: ./ns3 run "vanet-routing --protocol=AODV --nodes=60 --seed=3"
+[ou]: AODV,60,3,20,14,0.700000,42.214286
+
+[in]: ./ns3 run "vanet-routing --protocol=AODV --nodes=60 --seed=4"
+[ou]: AODV,60,4,20,16,0.800000,216.625000
+
+[in]: ./ns3 run "vanet-routing --protocol=AODV --nodes=60 --seed=5"
+[ou]: AODV,60,5,20,17,0.850000,31.529412
+
+[in]: ./ns3 run "vanet-routing --protocol=AODV --nodes=60 --seed=6"
+[ou]: AODV,60,6,20,13,0.650000,470.692308
+
+[in]: ./ns3 run "vanet-routing --protocol=AODV --nodes=60 --seed=7"
+[ou]: AODV,60,7,20,19,0.950000,25.052632
+
+[in]: ./ns3 run "vanet-routing --protocol=AODV --nodes=60 --seed=8"
+[ou]: AODV,60,8,20,18,0.900000,24.777778
+
+[in]: ./ns3 run "vanet-routing --protocol=AODV --nodes=60 --seed=9"
+[ou]: AODV,60,9,20,12,0.600000,33.166667
+
+[in]: ./ns3 run "vanet-routing --protocol=AODV --nodes=60 --seed=10"
+[ou]: AODV,60,10,20,20,1.000000,16.050000
+
+[in]: ./ns3 run "vanet-routing --protocol=AODV --nodes=60 --seed=45689"
+[ou]: AODV,60,45689,20,6,0.300000,49.833333
+
+[in]: ./ns3 run "vanet-routing --protocol=AODV --nodes=60 --seed=99991"
+[ou]: AODV,60,99991,20,11,0.550000,338.000000
+
+[in]: ./ns3 run "vanet-routing --protocol=AODV --nodes=60 --seed=271828"
+[ou]: AODV,60,271828,20,12,0.600000,190.416667
+
+[in]: ./ns3 run "vanet-routing --protocol=AODV --nodes=60 --seed=314159"
+[ou]: AODV,60,314159,20,11,0.550000,93.000000
+
+[in]: ./ns3 run "vanet-routing --protocol=AODV --nodes=60 --seed=524287"
+[ou]: AODV,60,524287,20,14,0.700000,179.500000
+
+[in]: ./ns3 run "vanet-routing --protocol=AODV --nodes=60 --seed=1234567"
+[ou]: AODV,60,1234567,20,15,0.750000,140.133333
+
+[in]: ./ns3 run "vanet-routing --protocol=AODV --nodes=60 --seed=8675309"
+[ou]: AODV,60,8675309,20,13,0.650000,151.538462
+
+[in]: ./ns3 run "vanet-routing --protocol=AODV --nodes=60 --seed=123456789"
+[ou]: AODV,60,123456789,20,14,0.700000,163.857143
+
+[in]: ./ns3 run "vanet-routing --protocol=AODV --nodes=60 --seed=2147483647"
+[ou]: AODV,60,2147483647,20,4,0.200000,71.000000
+
+[in]: ./ns3 run "vanet-routing --protocol=AODV --nodes=60 --seed=3735928559"
+[ou]: AODV,60,3735928559,20,19,0.950000,154.684211

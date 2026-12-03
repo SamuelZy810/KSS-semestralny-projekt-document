@@ -11,10 +11,33 @@
 \usepackage[hidelinks,pdflang={sk-SK}]{hyperref}
 \urlstyle{same}
 
+% --- Zdrojový kód ---
+\usepackage{xcolor}
+\definecolor{codegray}{gray}{0.96}
+
+\usepackage{listings}
+
+\lstdefinestyle{thesiscode}{
+  backgroundcolor=\color{codegray},
+  basicstyle=\ttfamily\small,
+  breaklines=true,
+  frame=single,
+  numbers=left,
+  numberstyle=\tiny,
+  tabsize=2,
+  captionpos=b,
+  showstringspaces=false
+}
+\lstset{style=thesiscode}
+
 \addto\captionsslovak{%
   \renewcommand{\contentsname}{Obsah}%
   \renewcommand{\refname}{Literatúra}%
 }
+
+\renewcommand{\lstlistingname}{Výpis}
+% \renewcommand{\lstlistlistingname}{Zoznam výpisov}
+
 \setcounter{tocdepth}{2}
 
 \begin{document}

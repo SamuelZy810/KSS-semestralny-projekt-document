@@ -101,6 +101,50 @@ Na priame porovnanie skutočných implementácií AODV a~DSR stačí sieťový s
 % TODO: Check DSSS modulation
 Všetky vozidlá budú používať rovnaké bezdrôtové rozhranie IEEE 802.11b v~režime ad hoc s~pevnou prenosovou rýchlosťou 11~Mb/s (modulácia DSSS) pre dátové aj riadiace rámce a~vysielacím výkonom 7,5~dBm. Šírenie signálu opisuje Friisov model útlmu vo voľnom priestore, ktorý nezohľadňuje prekážky, odrazy ani úniky signálu, a~oneskorenie šírenia zodpovedá rýchlosti svetla. Simulácia teda pre zjednodušenie implementácie nepoužíva štandard IEEE 802.11p, ktorý je pre vozidlové siete určený, tento štandard sme analyzovali v časti~\ref{sec:vanet-charakteristika}. Simulácia využíva jednoduchší štandard IEEE 802.11b, nakoľko cieľom je porovnať správanie smerovacích protokolov AODV a~DSR za rovnakých podmienok. Cieľom nie je modelovať rádiový kanál medzi vozidlami čo najbližšie realite. Absolútne hodnoty podielu doručených paketov a~oneskorenia preto nemožno priamo prenášať na reálne siete VANET ide skôr o porovnanie spomínaných dvoch protokolov. Zdroj odošle 20 UDP paketov s~veľkosťou 128~bajtov s~frekvenciou 1~Hz (teda s periódou raz za sekundu) od času štartu v 10.~sekunde simulácie. Simulácia trvá 35 sekúnd, čo predstavuje približne 57,1~\% času aktívneho odosielania sieťových paketov. Pri každom protokole sa opakujú rovnaké polohy, pohyb, záťaž, nastavenia rádia a~hodnota počiatočného nastavenia náhodných generátorov (angl. \textit{seed}). AODV a~DSR sú nainštalované pomocou pomocných tried dostupných v~aplikačnom programovom rozhraní simulátora ns-3.
 
+% --- zobrazenie nastavenia bezdrôtového rozhrania IEEE 802.11b v~scenári ns-3 ---
+% --- skuska vypisov ---
+
+\newpage
+
+Výpis~\ref{lst:ns3-wifi} zobrazuje nastavenie bezdrôtového rozhrania IEEE 802.11b s~pevnou prenosovou rýchlosťou 11~Mb/s, Friisovho modelu útlmu a~vysielacieho výkonu 7,5~dBm v~režime ad hoc.
+
+\begin{lstlisting}[language=C++,caption={Nastavenie bezdrôtového rozhrania v~scenári ns-3},label={lst:ns3-wifi}]
+WifiHelper wifi;
+wifi.SetStandard(WIFI_STANDARD_80211b);
+wifi.SetRemoteStationManager("ns3::ConstantRateWifiManager",
+                             "DataMode", StringValue("DsssRate11Mbps"),
+                             "ControlMode", StringValue("DsssRate11Mbps"));
+YansWifiChannelHelper channel;
+channel.SetPropagationDelay("ns3::ConstantSpeedPropagationDelayModel");
+channel.AddPropagationLoss("ns3::FriisPropagationLossModel");
+YansWifiPhyHelper phy;
+phy.SetChannel(channel.Create());
+phy.Set("TxPowerStart", DoubleValue(7.5));
+phy.Set("TxPowerEnd", DoubleValue(7.5));
+WifiMacHelper mac;
+mac.SetType("ns3::AdhocWifiMac");
+NetDeviceContainer devices = wifi.Install(phy, mac, vehicles);
+\end{lstlisting}
+
+Výpis~\ref{lst:ns3-routing} zobrazuje inštaláciu smerovacieho protokolu. Protokol AODV sa nastaví ako smerovací protokol internetového zásobníka ešte pred jeho inštaláciou, kým protokol DSR sa inštaluje až nad už nainštalovaný zásobník.
+
+\begin{lstlisting}[language=C++,caption={Inštalácia smerovacieho protokolu AODV alebo DSR},label={lst:ns3-routing}]
+InternetStackHelper internet;
+if (protocol == "AODV")
+{
+    AodvHelper aodv;
+    internet.SetRoutingHelper(aodv);
+    internet.Install(vehicles);
+}
+else
+{
+    internet.Install(vehicles);
+    DsrHelper dsr;
+    DsrMainHelper dsrMain;
+    dsrMain.Install(dsr, vehicles);
+}
+\end{lstlisting}
+
 Analyzovali sme návrh simulácie a~simulovať budeme už spomínané smerovacie protokoly AODV a~DSR. V~nasledujúcej sekcii navrhujeme metriku, na základe ktorej vytvoríme ich porovnanie v~tabuľkovej forme z~výstupov simulátora.
 
 

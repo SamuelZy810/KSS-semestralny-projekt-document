@@ -93,6 +93,68 @@ Zdroj~\cite{nst-vanet-ns3} uvádza aj príklad parametrov simulácie VANET v~ns-
 
 Príklady simulácie a nastavovanie parametrov v~ns-3 sú dostupné aj na internetových fórach, napríklad na Stack Overflow webová stránka \cite{so-ns3-wsmp-cch} a webová stránka \cite{so-ns3-vanet-intersection} ale aj mnohé iné príklady a úkažky dostupné online prostredníctvom praktických úkažok a návodov. Dostupné su áj inštruktážne videá, ktoré ukazujú ako simulovať VANET v~ns-3, napríklad priamo na webovej stránke \cite{nst-vanet-ns3} ale aj priamo na platforme YouTube.
 
+% \newpage
+
+\subsection{Inštalácia a spustenie simulátora ns-3}
+
+Simulátor ns-3 je možné nainštalovať na operačný systém Linux, napríklad Debian. Inštalácia zahŕňa stiahnutie zdrojového kódu zo stránky \url{https://gitlab.com/nsnam/ns-3-dev} a jeho kompiláciu. Po úspešnej inštalácii je možné spustiť simulácie pomocou príkazu v termináli, pričom sa zadáva cesta k simulačnému skriptu napísanému v C++.
+
+\begin{lstlisting}[language=bash,caption={Inštalácia simulátora ns-3},label={lst:ns3-install}]
+
+# Prerekvizita je inštalácia závislosti podľa návodu na verejnom repozitáry \url{https://gitlab.com/nsnam/ns-3-dev}
+# Klonovanie zdrojového kódu simulátora ns-3
+git clone \
+  --branch ns-3.49 \
+  https://gitlab.com/nsnam/ns-3-dev.git \
+  NS-3
+
+# Prechod do adresára so simulátorom
+cd NS-3
+
+# Vypísanie verzie simulátora
+cat VERSION # Vypíše: 3.49
+
+\end{lstlisting}
+
+\newpage
+
+Po úspešnom stiahnutí je potrebné simulátor nakonfigurovať a~skompilovať. Ale najprv je potrebné pridať a zaregistrovať nami napísanú simuláciu pre smerovanie v~sieti VANET. A to tak že v naklonovanom repozitáry NS-3 pridáme simuláciu do pruečina **./scratch**.
+
+\begin{lstlisting}[language=bash,caption={Konfigurácia simulátora ns-3},label={lst:ns3-configure}]
+
+# Nastavenie virtuálne prostredia jazyka Python
+python3 -m venv --system-site-packages .venv
+source .venv/bin/activate # Aktivácia virtuálneho prostredia
+
+# Inštalácia závislostí pre jazky Python
+python -m pip install --upgrade pip setuptools wheel
+python -m pip install cppyy==3.5.0
+
+# Overenie inštalácie knižnice cppyy
+python -c "import cppyy; print(cppyy.__version__)" # Vypíše: 3.5.0
+
+# Konfigurácia simulátora ns-3, vrátane podpory pre Python, MPI, príklady a testy
+./ns3 configure \
+    --build-profile=debug \
+    --enable-examples \
+    --enable-tests \
+    --enable-python-bindings \
+    --enable-mpi
+
+# Kompilácia simulátora ns-3 s nami vytvorenou simuláciou
+./ns3 build scratch/vanet-routing
+
+\end{lstlisting}
+
+Po úspešnej kompilácii je možné spustiť simulácie pomocou príkazu v termináli, pričom sa zadáva cesta k simulačnému skriptu napísanému v C++.
+
+\begin{lstlisting}[language=bash,caption={Spustenie simulácie v ns-3},label={lst:ns3-run-simulation}]
+
+# Príklad spustenia simulácie smerovania v~sieti VANET s~protokolom AODV
+# Simulácia beží s 20 uzlami a~počiatočným nastavením náhodného generátora (seed) na hodnotu 7
+./ns3 run "vanet-routing --protocol=AODV --nodes=20 --seed=7"
+
+\end{lstlisting}
 
 \section{Návrh simulácie smerovania v~ns-3}
 
@@ -109,6 +171,7 @@ Všetky vozidlá budú používať rovnaké bezdrôtové rozhranie IEEE 802.11b 
 Výpis~\ref{lst:ns3-wifi} zobrazuje nastavenie bezdrôtového rozhrania IEEE 802.11b s~pevnou prenosovou rýchlosťou 11~Mb/s, Friisovho modelu útlmu a~vysielacieho výkonu 7,5~dBm v~režime ad hoc.
 
 \begin{lstlisting}[language=C++,caption={Nastavenie bezdrôtového rozhrania v~scenári ns-3},label={lst:ns3-wifi}]
+
 WifiHelper wifi;
 wifi.SetStandard(WIFI_STANDARD_80211b);
 wifi.SetRemoteStationManager("ns3::ConstantRateWifiManager",
@@ -124,11 +187,13 @@ phy.Set("TxPowerEnd", DoubleValue(7.5));
 WifiMacHelper mac;
 mac.SetType("ns3::AdhocWifiMac");
 NetDeviceContainer devices = wifi.Install(phy, mac, vehicles);
+
 \end{lstlisting}
 
 Výpis~\ref{lst:ns3-routing} zobrazuje inštaláciu smerovacieho protokolu. Protokol AODV sa nastaví ako smerovací protokol internetového zásobníka ešte pred jeho inštaláciou, kým protokol DSR sa inštaluje až nad už nainštalovaný zásobník.
 
 \begin{lstlisting}[language=C++,caption={Inštalácia smerovacieho protokolu AODV alebo DSR},label={lst:ns3-routing}]
+
 InternetStackHelper internet;
 if (protocol == "AODV")
 {
@@ -143,6 +208,7 @@ else
     DsrMainHelper dsrMain;
     dsrMain.Install(dsr, vehicles);
 }
+
 \end{lstlisting}
 
 Analyzovali sme návrh simulácie a~simulovať budeme už spomínané smerovacie protokoly AODV a~DSR. V~nasledujúcej sekcii navrhujeme metriku, na základe ktorej vytvoríme ich porovnanie v~tabuľkovej forme z~výstupov simulátora.

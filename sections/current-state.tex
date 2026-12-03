@@ -1,9 +1,11 @@
 \section{Smerovacie protokoly sietí VANET}
+\label{sec:smerovacie-protokoly}
 
 Smerovacie protokoly možno rozdeliť podľa toho, aké informácie používajú pri výbere cesty. Topologické protokoly pracujú s~informáciami o~spojeniach medzi uzlami a~podľa spôsobu získavania trás sa delia na proaktívne, reaktívne a~hybridné. Geografické protokoly používajú pri preposielaní polohu uzlov a~cieľa~\cite{ajaz2021,ghori2018}.
 
 
 \subsection{Klasifikácia smerovacích protokolov}
+\label{sec:klasifikacia-smerovacich-protokolov}
 
 Ako sme načrtli v~predchádzajúcej sekcii, smerovacie protokoly možno rozdeliť podľa toho, aké informácie používajú pri výbere cesty. Spomínali sme topologické a~geografické protokoly. V~tejto sekcii širšie rozoberieme klasifikáciu smerovacích protokolov v~sietiach VANET.
 
@@ -69,6 +71,10 @@ Pri riedkej premávke nemusí existovať súvislá cesta medzi zdrojom a~cieľom
 
 Vozidlo, ktoré je teraz najbližšie k~cieľu, môže na najbližšej križovatke odbočiť opačným smerom. Navrhovaná stratégia preto hodnotí nielen vzdialenosť a~smer k~cieľu, ale aj smer pohybu suseda a~odhad toho, ako dlho zostane v~dosahu aktuálneho uzla. Na porovnanie so základným geografickým výberom možno použiť vážený súčet týchto troch kritérií po ich prepočítaní na rovnakú stupnicu. Návrh však neurčuje optimálne váhy. Tieto váhy by bolo potrebné overiť v~samostatných pokusoch a~simuláciách s~rôznymi variáciami, hustotami vozidiel a~v~rôznych prostrediach. Samozrejmosťou je navrhnúť scenáre tak, aby bol každý scenár simulácie deterministický a~úplne zopakovateľný.
 
+Touto problematikou sa zaoberá viacero vedeckých prác. Napríklad v~práci~\cite{ghori2018} sa navrhuje, aby sa pri výbere ďalšieho uzla zohľadňovala aj jeho rýchlosť a~smer pohybu. V~práci~\cite{sohail2023_vanet_routing_protocols} sa navrhuje, aby sa pri výbere ďalšieho uzla zohľadňovala aj jeho poloha vzhľadom na cestnú infraštruktúru a~dopravné značky. V~práci~\cite{ajaz2021} sa navrhuje, aby sa pri výbere ďalšieho uzla zohľadňovala aj jeho dostupnosť pre budúce prenosy, teda či bude schopný udržať spojenie s~cieľom počas celej doby prenosu.
+
+Okrem odborných prác sa problémom aktívne zoberajú aj rôzne internetové fóra a komunity ohľadom vývoju a~implementácii smerovacích protokolov v~sietiach VANET.
+
 
 \section{Analýza simulátora ns-3}
 
@@ -76,11 +82,12 @@ Vozidlo, ktoré je teraz najbližšie k~cieľu, môže na najbližšej križovat
 
 \section{Návrh simulácie smerovania v~ns-3}
 
-Na priame porovnanie skutočných implementácií AODV a~DSR stačí sieťový simulátor ns-3 vo verzii 3.49~\cite{ns3-49} bez prepojenia s~dopravným simulátorom. Simulácie boli spustené na operačnom systéme Proxmox VE, ktorý je založený na distribúcii Debian~13 (Trixie), s~jadrom Linux 7.0.2-6-pve. Scenár používa 20 alebo 60 vozidiel na štyroch rovnobežných cestách vzdialených 75~m. Zdroj a~cieľ zostávajú na opačných koncoch úseku dlhého 400~m. Ostatné vozidlá sa pohybujú pozdĺž ciest konštantnou rýchlosťou 3~m/s. Počet uzlov predstavuje dve úrovne hustoty, nie reálny dopravný prúd na križovatkách.
+Na priame porovnanie skutočných implementácií AODV a~DSR stačí sieťový simulátor ns-3 vo verzii 3.49~\cite{ns3-49} bez prepojenia s~dopravným simulátorom. Nakoľko sme prepojenie s dopravným simulátorok, akým je napríklad SUMO vylúčili. Výlúčenie nastalo v štádiu analýzi nakoľko takáto integráciea nie je triviálna. Simulácie budú spustené na operačnom systéme Proxmox VE, ktorý je založený na distribúcii Debian~13 (Trixie), s~jadrom Linux 7.0.2-6-pve. Scenár používa 20 alebo 60 vozidiel na štyroch rovnobežných cestách vzdialených 75~m. Zdroj a~cieľ zostávajú na opačných koncoch úseku dlhého 400~m. Ostatné vozidlá sa pohybujú pozdĺž ciest konštantnou rýchlosťou 3~m/s. Počet uzlov predstavuje dve úrovne hustoty, nie reálny dopravný prúd na križovatkách.
 
-Všetky vozidlá používajú rovnaké bezdrôtové rozhranie IEEE 802.11b v~režime ad hoc s~pevnou prenosovou rýchlosťou 11~Mb/s (modulácia DSSS) pre dátové aj riadiace rámce a~vysielacím výkonom 7,5~dBm. Šírenie signálu opisuje Friisov model útlmu vo voľnom priestore, ktorý nezohľadňuje prekážky, odrazy ani úniky signálu, a~oneskorenie šírenia zodpovedá rýchlosti svetla. Simulácia teda zámerne nepoužíva štandard IEEE 802.11p, ktorý je pre vozidlové siete určený (pozri časť~\ref{sec:vanet-charakteristika}), ale jednoduchší štandard IEEE 802.11b. Cieľom je porovnať správanie smerovacích protokolov AODV a~DSR za rovnakých podmienok, nie realisticky modelovať rádiový kanál medzi vozidlami. Absolútne hodnoty podielu doručených paketov a~oneskorenia preto nemožno priamo prenášať na reálne siete VANET. Zdroj odošle 20 UDP paketov s~veľkosťou 128~bajtov s~frekvenciou 1~Hz (raz za sekundu) od 10.~sekundy simulácie. Simulácia trvá 35 sekúnd, čo predstavuje približne 57,1~\% času aktívneho odosielania sieťových paketov. Pri každom protokole sa opakujú rovnaké polohy, pohyb, záťaž, nastavenia rádia a~hodnota počiatočného nastavenia náhodných generátorov (angl. \textit{seed}). AODV a~DSR sú nainštalované pomocou pomocných tried dostupných v~aplikačnom programovom rozhraní simulátora ns-3.
+% TODO: Check DSSS modulation
+Všetky vozidlá budú používať rovnaké bezdrôtové rozhranie IEEE 802.11b v~režime ad hoc s~pevnou prenosovou rýchlosťou 11~Mb/s (modulácia DSSS) pre dátové aj riadiace rámce a~vysielacím výkonom 7,5~dBm. Šírenie signálu opisuje Friisov model útlmu vo voľnom priestore, ktorý nezohľadňuje prekážky, odrazy ani úniky signálu, a~oneskorenie šírenia zodpovedá rýchlosti svetla. Simulácia teda pre zjednodušenie implementácie nepoužíva štandard IEEE 802.11p, ktorý je pre vozidlové siete určený, tento štandard sme analyzovali v časti~\ref{sec:vanet-charakteristika}. Simulácia využíva jednoduchší štandard IEEE 802.11b, nakoľko cieľom je porovnať správanie smerovacích protokolov AODV a~DSR za rovnakých podmienok. Cieľom nie je modelovať rádiový kanál medzi vozidlami čo najbližšie realite. Absolútne hodnoty podielu doručených paketov a~oneskorenia preto nemožno priamo prenášať na reálne siete VANET ide skôr o porovnanie spomínaných dvoch protokolov. Zdroj odošle 20 UDP paketov s~veľkosťou 128~bajtov s~frekvenciou 1~Hz (teda s periódou raz za sekundu) od času štartu v 10.~sekunde simulácie. Simulácia trvá 35 sekúnd, čo predstavuje približne 57,1~\% času aktívneho odosielania sieťových paketov. Pri každom protokole sa opakujú rovnaké polohy, pohyb, záťaž, nastavenia rádia a~hodnota počiatočného nastavenia náhodných generátorov (angl. \textit{seed}). AODV a~DSR sú nainštalované pomocou pomocných tried dostupných v~aplikačnom programovom rozhraní simulátora ns-3.
 
-Analyzovali sme návrh simulácie a~simulovať budeme smerovacie protokoly AODV a~DSR. V~nasledujúcej sekcii navrhujeme metriku, na základe ktorej vytvoríme ich porovnanie v~prehľadnej forme z~výstupov simulátora.
+Analyzovali sme návrh simulácie a~simulovať budeme už spomínané smerovacie protokoly AODV a~DSR. V~nasledujúcej sekcii navrhujeme metriku, na základe ktorej vytvoríme ich porovnanie v~tabuľkovej forme z~výstupov simulátora.
 
 
 \subsection{Metrika vyhodnotenia}

@@ -18,9 +18,59 @@ Medzi vlastnosti sietí VANET patria vysoká mobilita uzlov a~dynamická topoló
 
 \subsection{Architektúra a~komunikácia}
 
+V tejto sekcii analyzujeme architektúru a komunikačné nástroje sietí VANET. Architektúra sietí VANET sa zvyčajne skladá z~dvoch hlavných komponentov: vozidiel a infraštruktúry cestnej premávky. Medzi základné stavebné prvky týchto sietí patria~\cite{tirumalasetti2026review, soujanya2024security}:
 
+\begin{enumerate}
+
+  \item Palubná komunikačná jednotka vozidla (angl. On-Board Communication Unit, OBCU) zabezpečujúca bezdrôtovú komunikáciu s ostatnými sieťovými uzlami.
+
+  \item Stacionárna komunikačná jednotka umiestnená pozdĺž cestnej komunikácie (angl. Roadside Unit, RSU), ktorá umožňuje výmenu informácií s vozidlami a sieťovou infraštruktúrou.
+
+  \item Aplikačná jednotka (angl. Application Unit, AU) zabezpečujúca prevádzku aplikácií využívajúcich komunikačné služby OBU.
+
+  \item Ostatná sieťová infraštruktúra, ktorá predstavuje napríklad externé siete, centrálne servery, systémy riadenia dopravy a ďalšie podporné služby.
+
+\end{enumerate}
+
+Z hľadiska komunikácie a sieťovej architektúry je potrebné identifikovať aj typy komunikácií, ktoré môžu v sieťach VANET prebiehať. Medzi základné typy komunikácií patrí~\cite{bhoi2014vehicular, kandali2026vanetiot}:
+
+\begin{enumerate}
+
+  \item \textbf{V2V} (angl. Vehicle to Vehicle): Komunikácia medzi vozidlami, ktorá umožňuje výmenu informácií o dopravnej situácii, nehodách alebo iných udalostiach na ceste.
+
+  \item \textbf{V2I} (angl. Vehicle to Infrastructure): Komunikácia medzi vozidlami a infraštruktúrou, ktorá umožňuje výmenu informácií o dopravnej situácii, signáloch a iných udalostiach na ceste.
+
+  \item \textbf{I2I} (angl. Infrastructure to Infrastructure): Komunikácia medzi prvkami cestnej infraštruktúry, ktorá umožňuje výmenu informácií o dopravnej situácii, signáloch a iných udalostiach na ceste v rámci prvkov cestnej infraštruktúry.
+
+  \item \textbf{V2X} (angl. Vehicle to Everything): Komunikácia medzi vozidlami a všetkými ostatnými prvkami cestnej infraštruktúry, ktorá umožňuje výmenu informácií o dopravnej situácii, signáloch a iných udalostiach na ceste.
+
+\end{enumerate}
+
+Architektúru sietí VANET je možné klasifikovať na základe spôsobu organizácie sieťových uzlov a využívania pevnej komunikačnej infraštruktúry. Z tohto hľadiska je možné rozlišovať tri základné architektonické modely: ad hoc architektúru, infraštruktúrnu architektúru a hybridnú architektúru. Jednotlivé architektonické modely sa odlišujú spôsobom realizácie komunikácie medzi sieťovými uzlami a závislosťou od dostupnosti pevnej komunikačnej infraštruktúry~\cite{engoulou2014security, li2007_vanet_routing}.
+
+Ad hoc architekúra predstavuje decentralizovanú komunikáciu medzi vozidlami bez potreby pevnej infraštruktúry. Infrašteuktúrna architektúra využíva komunikáciu vozidiel prostredníctvom pevnej sieťovej infraštruktúry. Na záver hybridná infraštruktúra je kombináciou priamej komunikácie medzi vozidlami a komunikácie prostredníctvom infraštruktúry.
 
 
 \subsection{Požiadavky na smerovacie protokoly}
 
+Niektoré základné smerovacie protokoly sietí VANET vychádzajú z~protokolov MANET, no vzhľadom na špecifiká sietí VANET ich bolo potrebné prispôsobiť. Smerovacie protokoly v~sieťach VANET musia byť schopné efektívne smerovať dáta medzi vozidlami a~cestnou infraštruktúrou, pričom musia brať do úvahy vysokú mobilitu uzlov, dynamickú topológiu siete a~špecifické požiadavky na smerovanie. Medzi základné požiadavky na smerovacie protokoly patrí~\cite{li2007_vanet_routing, kumar2011comparative}:
 
+\begin{enumerate}
+
+  \item \textbf{Prispôsobivosť zmenám topológie}: Protokol musí rýchlo reagovať na vznik a~zánik spojení medzi vozidlami, ktoré spôsobuje ich vysoká rýchlosť a~rozdielny smer pohybu. Trasy v~sieťach VANET majú často krátku životnosť, preto je potrebné prerušenú trasu rýchlo zistiť a~nahradiť.
+
+  \item \textbf{Spoľahlivosť doručenia} (angl. \textit{reliability}): Protokol by mal doručiť čo najväčší podiel odoslaných paketov (angl. \textit{packet delivery ratio}, PDR), a~to aj pri častom prerušovaní spojení.
+
+  \item \textbf{Nízke oneskorenie} (angl. \textit{low latency}): Najmä bezpečnostné aplikácie, ako je šírenie varovaní o~nehodách, vyžadujú doručenie správy v~krátkom čase. Neskoro doručené varovanie stráca svoj význam.
+
+  \item \textbf{Nízka réžia} (angl. \textit{low overhead}): Riadiace správy potrebné na vyhľadávanie a~udržiavanie trás by nemali výrazne zaťažovať zdieľané bezdrôtové médium s~obmedzenou šírkou pásma.
+
+  \item \textbf{Škálovateľnosť} (angl. \textit{scalability}): Protokol musí fungovať v~riedkej aj hustej premávke, od niekoľkých vozidiel na diaľnici v~noci až po stovky vozidiel v~dopravnej zápche v~meste.
+
+  \item \textbf{Odolnosť voči prerušeniu spojenia}: V~riedkej premávke nemusí medzi zdrojom a~cieľom existovať súvislá cesta. Protokol by mal vedieť takúto situáciu zvládnuť, napríklad dočasným uložením správy vo vozidle a~jej neskorším preposlaním (angl. \textit{store-carry-forward})~\cite{zhao2008vadd}.
+
+  \item \textbf{Bezpečnosť}: Protokol by mal odolávať útokom, napríklad podvrhnutým smerovacím správam alebo falošným údajom o~polohe, ktoré môžu narušiť smerovanie a~ohroziť bezpečnosť cestnej premávky~\cite{engoulou2014security}.
+
+\end{enumerate}
+
+Žiadny smerovací protokol nespĺňa všetky uvedené požiadavky rovnako dobre. Jednotlivé protokoly predstavujú rôzne kompromisy, napríklad medzi réžiou siete a~oneskorením pri vyhľadávaní trasy. Rozdelenie smerovacích protokolov podľa spôsobu, akým tieto požiadavky riešia, uvádzame v~časti~\ref{sec:klasifikacia-smerovacich-protokolov}. Vybrané protokoly AODV, DSR a~GPSR, ich princípy fungovania, výhody a~nevýhody analyzujeme v~časti~\ref{sec:smerovacie-protokoly}.
